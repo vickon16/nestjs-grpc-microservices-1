@@ -1,0 +1,80 @@
+syntax = "proto3";
+
+package auth;
+
+import "google/protobuf/empty.proto";
+
+
+/// 
+/// UsersService provides user-related operations.
+///
+service UsersService {
+  /// 
+  /// Creates a new user with the provided details.
+  ///
+  rpc CreateUser (CreateUserDto) returns (User) {}
+  /// 
+  /// Retrieves a list of all users.
+  ///
+  rpc FindAllUsers (google.protobuf.Empty) returns (Users) {}
+  /// 
+  /// Finds a user by a given identifier.
+  ///
+  rpc FindOneUser (FindOneUserDto) returns (User) {}
+   /// 
+  /// Updates user information based on provided data.
+  ///
+  rpc UpdateUser (UpdateUserDto) returns (User) {}
+   /// 
+  /// Deletes a user by a given identifier.
+  ///
+  rpc DeleteUser (FindOneUserDto) returns (google.protobuf.Empty) {}
+    ///
+  /// Queries users with pagination support to handle large datasets.
+  ///
+  rpc QueryUsers (stream PaginationDto) returns (stream Users) {}
+}
+
+
+
+message CreateUserDto {
+  string username = 1;
+  string password = 2;
+  int32 age = 3;
+}
+
+message FindOneUserDto {
+  string id = 1;
+}
+
+message UpdateUserDto {
+  string id = 1;
+  optional string username = 2;
+  optional string password = 3;
+  optional int32 age = 4;
+  optional bool subscribed = 5;
+  optional SocialMedia social_media = 6;
+}
+
+message PaginationDto {
+  int32 page = 1;
+  int32 limit = 2;
+}
+
+message User {
+  string id = 1;
+  string username = 2;
+  string password = 3;
+  int32 age = 4;
+  bool subscribed = 5;
+  SocialMedia social_media = 6;
+}
+
+message Users {
+  repeated User users = 1;
+}
+
+message SocialMedia {
+  optional string twitter_uri = 1;
+  optional string facebook_uri = 2;
+}
